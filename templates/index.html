@@ -1,0 +1,274 @@
+
+{% extends 'base.html' %}
+{% block content %}
+
+<!-- HERO SECTION -->
+<section class="hero">
+  <div class="hero-content">
+    <p class="hero-tag">CURATED FOR EVERYDAY LIVING</p>
+    <h1 class="hero-title">Find your<br/><em>everyday.</em></h1>
+    <p class="hero-sub">
+      Thoughtfully selected essentials that bring
+      style, comfort and simplicity to your life.
+    </p>
+    <a href="#products" class="btn-hero">Explore Collection</a>
+  </div>
+
+  <div class="hero-image">
+    <img
+      src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1200&q=85"
+      alt="Shopping and lifestyle collection"
+    />
+    <div class="hero-badge">
+      <span class="badge-num">13+</span>
+      <span class="badge-label">Curated Products</span>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORY SECTION -->
+<section class="categories">
+  <div class="section-inner">
+    <div class="section-header">
+      <div>
+        <p class="section-tag">EXPLORE BY INTEREST</p>
+        <h2 class="section-title">Shop by Category</h2>
+      </div>
+    </div>
+
+    <div class="cat-grid">
+      <a class="cat-card"
+         href="{{ url_for('index', category='accessories') }}"
+         style="background-image:url('https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=700&q=85')">
+        <div class="cat-overlay"><span>Accessories</span></div>
+      </a>
+
+      <a class="cat-card"
+         href="{{ url_for('index', category='lifestyle') }}"
+         style="background-image:url('https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=700&q=85')">
+        <div class="cat-overlay"><span>Lifestyle</span></div>
+      </a>
+
+      <a class="cat-card"
+         href="{{ url_for('index', category='books') }}"
+         style="background-image:url('https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=700&q=85')">
+        <div class="cat-overlay"><span>Books & Stationery</span></div>
+      </a>
+
+      <a class="cat-card"
+         href="{{ url_for('index', category='apparel') }}"
+         style="background-image:url('https://images.unsplash.com/photo-1483985988355-763728e1935b?w=700&q=85')">
+        <div class="cat-overlay"><span>Apparel</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCT COLLECTION -->
+<section class="products-section" id="products">
+  <div class="section-inner">
+
+    <div class="section-header">
+      <div>
+        <p class="section-tag">THE CARTIFY EDIT</p>
+        <h2 class="section-title">
+          {% if selected_category %}
+            {{ selected_category|title }}
+          {% elif selected_filter == 'popular' %}
+            Popular Products
+          {% elif selected_filter == 'new' %}
+            New Arrivals
+          {% else %}
+            Discover Our Collection
+          {% endif %}
+        </h2>
+        <p class="section-tag">
+          Carefully selected essentials, made for your everyday.
+        </p>
+      </div>
+    </div>
+
+    <!-- SEARCH -->
+    <form action="{{ url_for('index') }}" method="GET"
+          class="cartify-search">
+      {% if selected_category %}
+        <input type="hidden" name="category" value="{{ selected_category }}">
+      {% endif %}
+
+      {% if selected_filter %}
+        <input type="hidden" name="filter" value="{{ selected_filter }}">
+      {% endif %}
+
+      <input
+        type="search"
+        name="search"
+        placeholder="Search products..."
+        value="{{ search or '' }}"
+        aria-label="Search products"
+      />
+
+      <button type="submit">Search</button>
+    </form>
+
+    <!-- FILTERS -->
+    <div class="filter-tabs">
+      <a
+        href="{{ url_for('index', category=selected_category, search=search) }}"
+        class="filter-btn {{ 'active' if not selected_filter else '' }}">
+        All
+      </a>
+
+      <a
+        href="{{ url_for('index', category=selected_category, filter='new', search=search) }}"
+        class="filter-btn {{ 'active' if selected_filter == 'new' else '' }}">
+        New In
+      </a>
+
+      <a
+        href="{{ url_for('index', category=selected_category, filter='popular', search=search) }}"
+        class="filter-btn {{ 'active' if selected_filter == 'popular' else '' }}">
+        Popular
+      </a>
+    </div>
+
+    <!-- PRODUCTS GRID -->
+    {% if products %}
+    <div class="products-grid">
+
+      {% for product in products %}
+      <article class="product-card">
+
+        <div class="product-img-wrap">
+          <a href="{{ url_for('product_detail', product_id=product.id) }}"
+             aria-label="View {{ product.name }}">
+            <img
+              src="{{ product.image_url }}"
+              alt="{{ product.name }}"
+              loading="lazy"
+            />
+          </a>
+
+          <div class="product-overlay">
+            {% if product.stock > 0 %}
+            <a href="{{ url_for('add_to_cart', product_id=product.id) }}"
+               class="quick-add">
+              + Add to Cart
+            </a>
+            {% else %}
+            <span class="quick-add">Out of Stock</span>
+            {% endif %}
+          </div>
+
+          {% if product.is_popular %}
+          <span class="tag-new">Popular</span>
+          {% endif %}
+        </div>
+
+        <div class="product-info">
+          <a href="{{ url_for('product_detail', product_id=product.id) }}"
+             class="product-name-link">
+            <h3 class="product-name">{{ product.name }}</h3>
+          </a>
+
+          <p class="product-desc">{{ product.description }}</p>
+
+          <div class="product-footer">
+            <span class="product-price">
+              ₹{{ "%.2f"|format(product.price) }}
+            </span>
+
+            {% if product.stock > 0 %}
+            <a
+              href="{{ url_for('add_to_cart', product_id=product.id) }}"
+              class="btn-cart"
+              aria-label="Add {{ product.name }} to cart">
+              +
+            </a>
+            {% else %}
+            <span class="product-stock">Sold Out</span>
+            {% endif %}
+          </div>
+        </div>
+
+      </article>
+      {% endfor %}
+
+    </div>
+
+    {% else %}
+    <!-- EMPTY STATE -->
+    <div class="empty-products">
+      <h3>No products found</h3>
+      <p>Try another search or explore our complete collection.</p>
+      <a href="{{ url_for('index') }}" class="btn-hero">
+        View All Products
+      </a>
+    </div>
+    {% endif %}
+
+  </div>
+</section>
+
+<!-- TRUST SECTION -->
+<section class="trust-strip">
+  <div class="trust-inner">
+
+    <div class="trust-item">
+      <svg width="28" height="28" fill="none"
+           stroke="currentColor" stroke-width="1.5"
+           viewBox="0 0 24 24">
+        <path d="M3 7h13v11H3zM16 11h3l3 3v4h-6z"/>
+        <circle cx="7.5" cy="18.5" r="1.5"/>
+        <circle cx="18.5" cy="18.5" r="1.5"/>
+      </svg>
+      <div>
+        <strong>Free Shipping</strong>
+        <p>On orders above ₹999</p>
+      </div>
+    </div>
+
+    <div class="trust-item">
+      <svg width="28" height="28" fill="none"
+           stroke="currentColor" stroke-width="1.5"
+           viewBox="0 0 24 24">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+      </svg>
+      <div>
+        <strong>Secure Payments</strong>
+        <p>Razorpay payment integration</p>
+      </div>
+    </div>
+
+    <div class="trust-item">
+      <svg width="28" height="28" fill="none"
+           stroke="currentColor" stroke-width="1.5"
+           viewBox="0 0 24 24">
+        <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+        <path d="M3 3v5h5"/>
+      </svg>
+      <div>
+        <strong>Easy Returns</strong>
+        <p>7-day return policy</p>
+      </div>
+    </div>
+
+    <div class="trust-item">
+      <svg width="28" height="28" fill="none"
+           stroke="currentColor" stroke-width="1.5"
+           viewBox="0 0 24 24">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2
+        19.79 19.79 0 0 1-8.63-3.07
+        19.5 19.5 0 0 1-6-6
+        A19.79 19.79 0 0 1 2.14 4.18
+        2 2 0 0 1 4.13 2h3a2 2 0 0 1 2 1.72"/>
+      </svg>
+      <div>
+        <strong>Customer Support</strong>
+        <p>We're here to help</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+{% endblock %}
