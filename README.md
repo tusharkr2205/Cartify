@@ -1,53 +1,77 @@
-# Cartify – Curated Essentials E-Commerce Platform
+# 🛒 Cartify – Full-Stack E-Commerce Platform
 
-Cartify is a full-stack e-commerce web application developed using Python and Flask. It provides product browsing, user authentication, shopping cart management, Razorpay payment integration, order management, and automatic inventory updates after successful payment verification.
+**Cartify** is a full-stack e-commerce web application built using Python and Flask. It provides an online shopping experience with user authentication, product browsing, shopping cart management, Razorpay payment integration, and order processing.
 
-## Features
+<p align="center">
+  <a href="https://cartify-h0rk.onrender.com"><strong>🌐 Live Demo</strong></a> |
+  <a href="https://github.com/tusharkr2205/Cartify"><strong>📂 GitHub Repository</strong></a>
+</p>
 
-- **Product Catalog:** Browse 13 curated products with categories, search, and filtering.
-- **User Authentication:** Register, log in, and log out securely using hashed passwords.
-- **Product Details:** Individual product pages with descriptions, pricing, and quantity selection.
-- **Shopping Cart:** Add, remove, and update product quantities.
-- **Stock Validation:** Check available inventory when adding products and checking out.
-- **Razorpay Integration:** Server-side payment order creation and HMAC signature verification.
-- **Order Management:** Save customer orders and individual purchased products.
-- **Automatic Inventory Updates:** Deduct product stock after successful payment verification.
-- **Responsive Interface:** E-commerce interface built with HTML, CSS, JavaScript, and Jinja2.
+---
 
-## Tech Stack
+## 🚀 Features
 
-| Layer | Technology |
+- **User Authentication:** Registration, login, and logout.
+- **Product Catalogue:** Browse products with pricing and product details.
+- **Shopping Cart:** Add, remove, and manage product quantities.
+- **Checkout:** Streamlined checkout workflow.
+- **Payment Integration:** Razorpay payment gateway integration.
+- **Order Management:** Process and store customer orders.
+- **Inventory Management:** Manage product stock during purchases.
+- **Database Integration:** SQLite for local development and PostgreSQL for production.
+- **Cloud Deployment:** Hosted on Render.
+
+## 🛠️ Tech Stack
+
+| Category | Technologies |
 |---|---|
-| Backend | Python, Flask |
-| Database | SQLite |
-| ORM | Flask-SQLAlchemy |
-| Authentication | Flask-Login, Werkzeug |
-| Payment Gateway | Razorpay SDK |
+| Programming Language | Python |
+| Backend Framework | Flask |
 | Frontend | HTML, CSS, JavaScript |
-| Templating | Jinja2 |
-| Server | Gunicorn |
-| Version Control | Git and GitHub |
-| Deployment | Render (planned) |
+| Template Engine | Jinja2 |
+| Database | SQLite, PostgreSQL |
+| ORM | Flask-SQLAlchemy, SQLAlchemy |
+| Authentication | Flask-Login |
+| Payment Gateway | Razorpay |
+| Production Server | Gunicorn |
+| Deployment | Render |
+| Version Control | Git, GitHub |
 
-## Project Structure
+## 🏗️ Application Architecture
+
+Cartify follows a Flask-based web application architecture:
+
+1. Users interact with the frontend through a browser.
+2. Flask routes process incoming requests.
+3. Flask-SQLAlchemy handles database operations.
+4. User authentication is managed using Flask-Login.
+5. Razorpay handles payment processing.
+6. The backend manages orders and inventory.
+
+## 💳 Payment Workflow
+
+1. Customer selects products and adds them to the cart.
+2. Customer proceeds to checkout.
+3. Backend creates a Razorpay payment order.
+4. Customer completes payment through Razorpay Checkout.
+5. Backend verifies the payment response.
+6. Order information is stored in the database.
+
+## 📁 Project Structure
 
 ```text
 Cartify/
+│
 ├── main.py
 ├── models.py
 ├── application.py
-├── Procfile
 ├── requirements.txt
+├── Procfile
+├── runtime.txt
 ├── .gitignore
-├── .env.example
-│
-├── .github/
-│   └── workflows/
-│       └── deploy.yml
 │
 ├── static/
 │   └── css/
-│       └── style.css
 │
 └── templates/
     ├── base.html
@@ -55,17 +79,17 @@ Cartify/
     ├── product.html
     ├── cart.html
     ├── checkout.html
-    ├── order_success.html
     ├── login.html
-    └── register.html
+    ├── register.html
+    └── order_success.html
 ```
 
-## Local Installation
+## ⚙️ Local Installation
 
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/tusharkr2205/Cartify.git
 cd Cartify
 ```
 
@@ -84,18 +108,18 @@ pip install -r requirements.txt
 
 ### 4. Configure environment variables
 
-Create a `.env` file in the project root:
+Create a `.env` file in the root directory:
 
 ```env
 SECRET_KEY=your-secret-key
+DATABASE_URL=sqlite:///store.db
 RAZORPAY_KEY_ID=your-razorpay-key-id
 RAZORPAY_KEY_SECRET=your-razorpay-key-secret
-DATABASE_URL=sqlite:///store.db
 ```
 
-Use Razorpay Test Mode credentials for development.
+Use Razorpay Test Mode credentials during development.
 
-Never commit your `.env` file or expose your API secret.
+**Important:** Never upload your `.env` file or expose secret API credentials on GitHub.
 
 ### 5. Run the application
 
@@ -103,85 +127,77 @@ Never commit your `.env` file or expose your API secret.
 python main.py
 ```
 
-Open:
+Open your browser:
 
 ```text
 http://127.0.0.1:5000
 ```
 
-## Database Models
+If port 5000 is occupied on macOS, use port 5001:
 
-Cartify uses Flask-SQLAlchemy with four database models:
-
-| Model | Purpose |
-|---|---|
-| User | Stores customer account information |
-| Product | Stores product information, prices, and stock |
-| Order | Stores order totals and payment information |
-| OrderItem | Stores individual products and quantities within an order |
-
-The OrderItem model preserves the price at the time of purchase.
-
-## Payment Workflow
-
-```text
-Customer adds products to cart
-          ↓
-Customer proceeds to checkout
-          ↓
-Backend validates products and stock
-          ↓
-Flask creates Razorpay order
-          ↓
-Customer completes payment
-          ↓
-Backend verifies Razorpay signature
-          ↓
-Backend verifies payment details
-          ↓
-Order is marked as paid
-          ↓
-Product stock is deducted
-          ↓
-Cart is cleared
-          ↓
-Order confirmation page
+```bash
+python -c "from main import app; app.run(host='127.0.0.1', port=5001, debug=True)"
 ```
 
-## Development Status
+## ☁️ Deployment
 
-**Implemented and locally tested:**
+Cartify is deployed using Render.
 
-- Product browsing and cart functionality.
-- User authentication.
-- Product quantity management.
-- Checkout and Razorpay payment integration.
-- Payment signature verification.
-- Order and OrderItem database records.
-- Automatic stock deduction after successful payment.
+**Production configuration:**
 
-**Remaining work:**
+- Hosting: Render
+- Web server: Gunicorn
+- Database: PostgreSQL
+- Runtime: Python 3.13.5
+- Configuration: Environment variables
 
-- Additional payment failure and duplicate-callback security testing.
-- GitHub repository setup.
-- Production database configuration.
-- Cloud deployment and production testing.
+**Build Command:**
 
-## Environment Variables
+```bash
+pip install -r requirements.txt
+```
+
+**Start Command:**
+
+```bash
+gunicorn main:app
+```
+
+### Required Environment Variables
 
 | Variable | Description |
 |---|---|
+| `DATABASE_URL` | PostgreSQL database connection |
 | `SECRET_KEY` | Flask application secret |
-| `RAZORPAY_KEY_ID` | Razorpay public API key |
-| `RAZORPAY_KEY_SECRET` | Razorpay secret API key |
-| `DATABASE_URL` | Database connection string |
+| `RAZORPAY_KEY_ID` | Razorpay API key |
+| `RAZORPAY_KEY_SECRET` | Razorpay API secret |
+| `PYTHON_VERSION` | Python runtime version |
 
-## Author
+## 📚 Key Learning Outcomes
+
+- Backend development using Flask.
+- Building and integrating REST-style application routes.
+- Relational database design and ORM operations.
+- User authentication and session management.
+- Third-party payment gateway integration.
+- E-commerce cart and order workflows.
+- Deployment of Python applications to cloud platforms.
+- Git and GitHub version control.
+
+## 👨‍💻 Author
 
 **Tushar Kumar**
 
-Full-Stack Developer | Python | Flask | SQL | Web Development
+B.Tech – Electronics and Communication Engineering
+
+Interested in Software Engineering, Backend Development, and Full-Stack Development.
+
+- GitHub: [tusharkr2205](https://github.com/tusharkr2205)
+- Project: [Cartify](https://github.com/tusharkr2205/Cartify)
+- Live Application: [cartify-h0rk.onrender.com](https://cartify-h0rk.onrender.com)
 
 ---
 
-**Cartify – A Full-Stack E-Commerce Project**
+⭐ If you find this project interesting, consider giving the repository a star!
+
+**Cartify – Simplifying Online Shopping.**
